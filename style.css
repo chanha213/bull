@@ -104,3 +104,7 @@
   .app.touch .arena{inset:0}
   .app.touch .arena canvas,.app.touch .arena canvas[class]{top:calc(var(--top) + var(--free) / 2);width:calc(min(100cqw, var(--free)) * var(--zoom))}
 }
+
+/* 소리 켜기/끄기 버튼 */
+#sound{margin-right:2px}
+#sound.muted{color:#b2a28e}
