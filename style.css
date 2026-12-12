@@ -91,3 +91,9 @@
 /* 조이스틱은 게임 중에만 보이고, 메뉴와 일시정지 창이 항상 위에 온다. */
 .app.touch .hud[hidden] ~ .joystick{display:none}
 .app.touch .overlay{z-index:4}
+
+/* 휴대폰에서는 관중석을 잘라 내고 경기장을 크게 보여 준다. --zoom 1.55 = 모래 바닥이 화면 폭에 딱 맞는 크기 */
+.app.touch{--zoom:1.55}
+.app.touch .arena{display:block;overflow:hidden;container-type:size}
+.app.touch .arena canvas,.app.touch .arena canvas[class]{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(min(100cqw,100cqh) * var(--zoom));height:auto;max-width:none;max-height:none;aspect-ratio:1}
+@media (orientation:portrait){.app.touch .arena{left:0;right:0}}
