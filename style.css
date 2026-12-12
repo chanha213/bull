@@ -97,3 +97,10 @@
 .app.touch .arena{display:block;overflow:hidden;container-type:size}
 .app.touch .arena canvas,.app.touch .arena canvas[class]{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(min(100cqw,100cqh) * var(--zoom));height:auto;max-width:none;max-height:none;aspect-ratio:1}
 @media (orientation:portrait){.app.touch .arena{left:0;right:0}}
+/* 세로 화면: 경기장 그림을 화면 끝까지 그려서 위아래가 잘린 자국이 없게 한다.
+   점수판과 조이스틱은 경기장 그림 위에 겹쳐 보인다. */
+@media (orientation:portrait){
+  .app.touch{--free:calc(100cqh - var(--top) - var(--stick-h) - env(safe-area-inset-bottom))}
+  .app.touch .arena{inset:0}
+  .app.touch .arena canvas,.app.touch .arena canvas[class]{top:calc(var(--top) + var(--free) / 2);width:calc(min(100cqw, var(--free)) * var(--zoom))}
+}
