@@ -60,3 +60,51 @@
 
 .app.oasis-map{background:var(--oasis-grass),#ebc58d}
 .app.oasis-map .arena{background:transparent}
+
+/* ---------- 스마트폰: 가상 조이스틱과 세로 화면 ---------- */
+.joystick,.touch-hint{display:none}
+.app.touch{--stick-h:clamp(170px,30dvh,240px);--top:calc(76px + env(safe-area-inset-top));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.app.touch button{touch-action:manipulation}
+.app.touch .arena{touch-action:none}
+.app.touch .hud{top:calc(10px + env(safe-area-inset-top))}
+.app.touch .fullscreen{top:calc(10px + env(safe-area-inset-top))}
+.app.touch #overlay-hint{display:none}
+.app.touch .touch-hint{display:block}
+.app.touch .overlay{padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.app.touch .joystick{display:block;position:absolute;left:0;right:0;bottom:0;height:calc(var(--stick-h) + env(safe-area-inset-bottom));touch-action:none;z-index:2}
+.joystick-base{position:absolute;left:50%;top:calc(50% - 10px);width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;background:#fff8ea40;border:2px solid #fff8eab0;box-shadow:inset 0 2px 10px #633b2522;opacity:.75;transition:opacity .15s;pointer-events:none}
+.joystick-knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fff8ea;box-shadow:0 4px 12px #633b2540,inset 0 -3px 0 #e6d6bb;pointer-events:none}
+.joystick-hint{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));margin:0;text-align:center;font-size:12px;font-weight:700;color:#78513dcc;pointer-events:none;transition:opacity .15s}
+.joystick.active .joystick-base{opacity:1;transition:none}
+.joystick.active .joystick-hint{opacity:0}
+
+/* 세로 화면: 위에 점수판, 가운데 경기장, 아래 조이스틱 */
+@media (orientation:portrait){
+  .app.touch .arena{inset:var(--top) 8px calc(var(--stick-h) + env(safe-area-inset-bottom)) 8px}
+  .app.touch .arena canvas{width:min(100%,calc(100dvh - var(--top) - var(--stick-h) - env(safe-area-inset-bottom)))}
+}
+/* 가로 화면: 경기장은 가운데, 조이스틱은 왼쪽 */
+@media (orientation:landscape){
+  .app.touch .joystick{right:auto;top:0;width:max(30%,200px);height:auto}
+  .app.touch .joystick-base{top:62%}
+}
+/* 조이스틱은 게임 중에만 보이고, 메뉴와 일시정지 창이 항상 위에 온다. */
+.app.touch .hud[hidden] ~ .joystick{display:none}
+.app.touch .overlay{z-index:4}
+
+/* 휴대폰에서는 관중석을 잘라 내고 경기장을 크게 보여 준다. --zoom 1.55 = 모래 바닥이 화면 폭에 딱 맞는 크기 */
+.app.touch{--zoom:1.55}
+.app.touch .arena{display:block;overflow:hidden;container-type:size}
+.app.touch .arena canvas,.app.touch .arena canvas[class]{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(min(100cqw,100cqh) * var(--zoom));height:auto;max-width:none;max-height:none;aspect-ratio:1}
+@media (orientation:portrait){.app.touch .arena{left:0;right:0}}
+/* 세로 화면: 경기장 그림을 화면 끝까지 그려서 위아래가 잘린 자국이 없게 한다.
+   점수판과 조이스틱은 경기장 그림 위에 겹쳐 보인다. */
+@media (orientation:portrait){
+  .app.touch{--free:calc(100cqh - var(--top) - var(--stick-h) - env(safe-area-inset-bottom))}
+  .app.touch .arena{inset:0}
+  .app.touch .arena canvas,.app.touch .arena canvas[class]{top:calc(var(--top) + var(--free) / 2);width:calc(min(100cqw, var(--free)) * var(--zoom))}
+}
+
+/* 소리 켜기/끄기 버튼 */
+#sound{margin-right:2px}
+#sound.muted{color:#b2a28e}
